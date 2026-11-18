@@ -223,6 +223,18 @@ function M.setup()
             M.repaint_buffer(ev.buf)
         end,
     })
+    -- A live lvim-icons mode switch: the status icons at the line ends were drawn in the old mode.
+    vim.api.nvim_create_autocmd("User", {
+        group = group,
+        pattern = "LvimIconsMode",
+        callback = function()
+            for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+                if vim.api.nvim_buf_is_loaded(bufnr) then
+                    pcall(M.repaint_buffer, bufnr)
+                end
+            end
+        end,
+    })
 end
 
 return M
