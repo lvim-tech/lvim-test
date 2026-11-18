@@ -48,6 +48,23 @@ local function sign_for(status)
     return "", "LvimTestSkippedSign"
 end
 
+--- A UI glyph as lvim-icons shows it: in "material" mode its 2-cell image + the group to paint those cells
+--- with (the image id as fg on `group`'s background); otherwise the glyph unchanged and nil.
+---@param icon string
+---@param group string
+---@return string text, string? img_hl
+local function icon_cells(icon, group)
+    local ok, iconlib = pcall(require, "lvim-utils.icons")
+    if not (ok and iconlib.ui_text) or not icon or icon == "" then
+        return icon or "", nil
+    end
+    local t, h, img = iconlib.ui_text(icon, group)
+    if not img then
+        return icon, nil
+    end
+    return t, iconlib.on_bg({ image = true, hl = h }, group) or h
+end
+
 --- The fg highlight for a status (eol status text).
 ---@param status string
 ---@return string
@@ -122,8 +139,18 @@ local function repaint(root)
                 end
                 if config.status.virtual_text then
                     local glyph = sign_for(it.status)
-                    local txt = glyph .. (it.short and (" " .. it.short) or "")
-                    opts.virt_text = { { txt, status_hl(it.status) } }
+                    local hl = status_hl(it.status)
+                    local t, img_hl = icon_cells(glyph, hl)
+                    if img_hl then
+                        -- the image in its own chunk (its fg is the image id), the message after it
+                        opts.virt_text = { { t, img_hl } }
+                        if it.short then
+                            opts.virt_text[2] = { " " .. it.short, hl }
+                        end
+                    else
+                        local txt = glyph .. (it.short and (" " .. it.short) or "")
+                        opts.virt_text = { { txt, hl } }
+                    end
                     opts.virt_text_pos = "eol"
                 end
                 pcall(vim.api.nvim_buf_set_extmark, buf, ns, it.row, 0, opts)

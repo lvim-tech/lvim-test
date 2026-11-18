@@ -176,6 +176,23 @@ local function file_aggs()
     return aggs
 end
 
+--- A UI glyph as lvim-icons shows it: in "material" mode its 2-cell image + the group to paint those cells
+--- with (the image id as fg on `group`'s background); otherwise the glyph unchanged and nil.
+---@param icon string
+---@param group string
+---@return string text, string? img_hl
+local function icon_cells(icon, group)
+    local ok, iconlib = pcall(require, "lvim-utils.icons")
+    if not (ok and iconlib.ui_text) or not icon or icon == "" then
+        return icon or "", nil
+    end
+    local t, h, img = iconlib.ui_text(icon, group)
+    if not img then
+        return icon, nil
+    end
+    return t, iconlib.on_bg({ image = true, hl = h }, group) or h
+end
+
 --- The per-file aggregate as RIGHT-ALIGNED, colour-coded badge cells (e.g. "1 󰅙  13 󰗠": red fail
 --- count then green pass count), each `{ text, hl }`, separated by a dim gap cell. Right-aligned so
 --- the count survives a narrow panel; per-status colour so the numbers read at a glance. nil when the
@@ -195,7 +212,14 @@ local function count_badges(c)
             if #cells > 0 then
                 cells[#cells + 1] = { "  ", "LvimTestDetail" } -- gap between coloured groups
             end
-            cells[#cells + 1] = { g[1] .. " " .. g[2], g[3] }
+            local t, img_hl = icon_cells(g[2], g[3])
+            if img_hl then
+                -- an image icon is its own cell: the count's fg must not paint over the image id
+                cells[#cells + 1] = { g[1] .. " ", g[3] }
+                cells[#cells + 1] = { t, img_hl }
+            else
+                cells[#cells + 1] = { g[1] .. " " .. g[2], g[3] }
+            end
         end
     end
     return #cells > 0 and cells or nil

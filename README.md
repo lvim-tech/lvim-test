@@ -361,7 +361,7 @@ require("lvim-test").setup({
         passed = "󰗠",
         failed = "󰅙",
         skipped = "󰍴",
-        running_frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" },
+        running_frames = { "󰪞", "󰪟", "󰪠", "󰪡", "󰪢", "󰪣", "󰪤", "󰪥" },
         marked = "󰃀",
         watching = "󰈈",
         adapter = "󰙨",
@@ -404,3 +404,11 @@ its test files are the positions and `parse` marks them from the run. See
 `:checkhealth lvim-test` reports the ecosystem dependencies, the registered adapters, each
 adapter's tool + treesitter-parser availability and, when lvim-dap is installed, whether the DAP
 adapter type each debug-capable adapter needs is registered.
+
+## Icons
+
+Every icon this plugin draws is a Nerd Font glyph. When [lvim-icons](https://github.com/lvim-tech/lvim-icons)
+runs in `mode = "material"` and the terminal shows kitty unicode placeholders, the plugin's own UI glyphs are
+drawn as images of those same glyphs, in their own colours and with their columns kept; in `nerd` and `mix`
+they stay text. There is nothing to set here: the mode is lvim-icons' (`lvim-utils.icons.ui_text` does the
+work).
