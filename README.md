@@ -365,7 +365,7 @@ require("lvim-test").setup({
         marked = "󰃀",
         watching = "󰈈",
         adapter = "󰙨",
-        pointer = "➤",
+        pointer = "󰅂",
     },
 })
 ```

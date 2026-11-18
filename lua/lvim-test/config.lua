@@ -315,7 +315,7 @@
 ---@field marked         string
 ---@field watching       string
 ---@field adapter        string
----@field pointer        string        Active-item pointer (canon: ➤)
+---@field pointer        string        Active-item pointer (canon: 󰅂)
 
 ---@class LvimTestConfig
 ---@field adapters    LvimTestAdaptersConfig
@@ -637,7 +637,7 @@ return {
 
     -- Icons. Nerd Font, single-width (verified) — EXCEPT `running_frames`, the spinner, which is
     -- single-width braille (the ecosystem's established spinner idiom, shared with lvim-tasks).
-    -- `pointer` is the canonical ➤ active-item marker.
+    -- `pointer` is the canonical 󰅂 active-item marker.
     icons = {
         test = "󰙨",
         namespace = "󰅩",
@@ -650,6 +650,6 @@ return {
         marked = "󰃀",
         watching = "󰈈",
         adapter = "󰙨",
-        pointer = "➤",
+        pointer = "󰅂",
     },
 }
