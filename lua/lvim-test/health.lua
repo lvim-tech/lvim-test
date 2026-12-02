@@ -47,7 +47,12 @@ function M.check()
     h.start("lvim-test adapters")
     local names = registry.names()
     if #names == 0 then
-        h.warn("no adapters registered (did setup() run?)")
+        -- setup() creates the augroup; a lazy-loaded plugin has not run it before its command or filetype.
+        if vim.fn.exists("#LvimTest") == 0 then
+            h.info("adapters are registered by setup(), which has not run yet")
+        else
+            h.warn("no adapters registered — check `adapters.enabled`")
+        end
     end
     for _, name in ipairs(names) do
         local adapter = registry.get(name)
