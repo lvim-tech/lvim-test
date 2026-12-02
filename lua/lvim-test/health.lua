@@ -6,8 +6,6 @@
 --
 ---@module "lvim-test.health"
 
-local registry = require("lvim-test.registry")
-
 local M = {}
 
 --- Whether a module is require-able (a dependency is installed).
@@ -23,10 +21,12 @@ function M.check()
     local h = vim.health
 
     h.start("lvim-test dependencies")
+    local missing_dep = false
     for _, dep in ipairs({ "lvim-tasks", "lvim-ui", "lvim-utils", "lvim-ts" }) do
         if has(dep) then
             h.ok(dep .. " installed")
         else
+            missing_dep = true
             h.error(dep .. " NOT installed (required)")
         end
     end
@@ -37,6 +37,12 @@ function M.check()
             h.info(dep .. " not installed (optional: " .. (dep == "lvim-dap" and "debug" or "toolchain") .. ")")
         end
     end
+
+    -- The adapters below require the dependencies.
+    if missing_dep then
+        return
+    end
+    local registry = require("lvim-test.registry")
 
     h.start("lvim-test adapters")
     local names = registry.names()
@@ -53,8 +59,8 @@ function M.check()
             -- Check the treesitter parser for EVERY filetype the adapter spans (a multi-filetype
             -- adapter like typescript pins no single `lang` and needs tsx AND javascript, so the
             -- per-filetype check is required — the first-filetype-only check missed them).
-            local ok_ts, ts = pcall(require, "lvim-ts")
-            if ok_ts and ts.missing_for_ft then
+            local ts = require("lvim-ts")
+            if ts.missing_for_ft then
                 local seen, any_missing = {}, false
                 for _, ft in ipairs(adapter.filetypes or {}) do
                     local missing = ts.missing_for_ft(ft)

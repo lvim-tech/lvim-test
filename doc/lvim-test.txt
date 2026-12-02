@@ -57,8 +57,18 @@ are not persisted across restarts yet.
 3. INSTALLATION                                          *lvim-test-installation*
 
 Install and manage it from the ecosystem's lvim-installer (the Plugins tab), or
-with Neovim's native `vim.pack`: >lua
-    vim.pack.add({ "https://github.com/lvim-tech/lvim-test" })
+with Neovim's native `vim.pack`.
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+lvim-ts itself needs lvim-pkg. >lua
+    vim.pack.add({
+        "https://github.com/lvim-tech/lvim-utils",
+        "https://github.com/lvim-tech/lvim-ui",
+        "https://github.com/lvim-tech/lvim-tasks",
+        "https://github.com/lvim-tech/lvim-pkg",
+        "https://github.com/lvim-tech/lvim-ts",
+        "https://github.com/lvim-tech/lvim-test",
+    })
     require("lvim-test").setup({})
 <
 ==============================================================================

@@ -70,10 +70,19 @@ config group is reserved for that).
 ## Install
 
 Install and manage it from the ecosystem's **lvim-installer** (open the Plugins tab), or with
-Neovim's native `vim.pack`:
+Neovim's native `vim.pack`.
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below. lvim-ts itself needs [lvim-pkg](https://github.com/lvim-tech/lvim-pkg).
 
 ```lua
-vim.pack.add({ "https://github.com/lvim-tech/lvim-test" })
+vim.pack.add({
+    { src = "https://github.com/lvim-tech/lvim-utils" },
+    { src = "https://github.com/lvim-tech/lvim-ui" },
+    { src = "https://github.com/lvim-tech/lvim-tasks" },
+    { src = "https://github.com/lvim-tech/lvim-pkg" },
+    { src = "https://github.com/lvim-tech/lvim-ts" },
+    { src = "https://github.com/lvim-tech/lvim-test" },
+})
 require("lvim-test").setup({})
 ```
 
