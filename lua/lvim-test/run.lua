@@ -243,9 +243,8 @@ function M.run(req)
             -- threaded through lvim-tasks.open). The focus is never taken, so there is nothing to
             -- restore — the previous approach re-took it after a 60ms delay, which was a guess at how
             -- long the dock's deferred show takes and would lose the race on a slow machine.
-            pcall(function()
-                require("lvim-tasks").open(nil, { focus = not req.keep_focus })
-            end)
+            local tasks = require("lvim-tasks")
+            pcall(tasks.open, nil, { focus = not req.keep_focus })
         end
     end
     return task
