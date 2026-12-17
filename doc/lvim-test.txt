@@ -44,7 +44,7 @@ are not persisted across restarts yet.
 ==============================================================================
 2. REQUIREMENTS                                          *lvim-test-requirements*
 
-    - Neovim >= 0.12 (what lvim-ui and lvim-utils need)
+    - Neovim >= 0.13 (what lvim-ui and lvim-utils need)
     - lvim-tasks   the execution backend (required)
     - lvim-ui      windows (required)
     - lvim-utils   palette / merge / cursor (required)

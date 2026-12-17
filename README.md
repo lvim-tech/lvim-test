@@ -59,7 +59,7 @@ config group is reserved for that).
 
 ## Requirements
 
-- Neovim >= 0.12 (what lvim-ui and lvim-utils need)
+- Neovim >= 0.13 (what lvim-ui and lvim-utils need)
 - [lvim-tasks](https://github.com/lvim-tech/lvim-tasks) — the execution backend (required)
 - [lvim-ui](https://github.com/lvim-tech/lvim-ui) — windows (required)
 - [lvim-utils](https://github.com/lvim-tech/lvim-utils) — palette / merge / cursor (required)
